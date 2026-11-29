@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>یه سورپرایز کوچولو برای مامان ❤️</title>
+<style>
+  :root { --pink:#d95f8b; --deep:#9d3e65; --pale:#fff0f5; --ink:#573342; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:22px;
+    font-family:"Vazirmatn","IRANSansX","Shabnam","Segoe UI",Tahoma,sans-serif; color:var(--ink); letter-spacing:-.25px;
+    background:radial-gradient(circle at 15% 15%, #ffe1ec 0, transparent 32%),
+               radial-gradient(circle at 85% 85%, #f8dce8 0, transparent 35%),
+               linear-gradient(135deg,#fff8fb,#ffeef4);
+    overflow-x:hidden;
+  }
+  .petal { position:fixed; opacity:.22; pointer-events:none; font-size:clamp(22px,4vw,38px); animation:float 7s ease-in-out infinite; }
+  .p1{top:8%;left:8%}.p2{top:20%;right:7%;animation-delay:1s}.p3{bottom:12%;left:12%;animation-delay:2s}.p4{bottom:8%;right:10%;animation-delay:3s}
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-13px) rotate(8deg)} }
+  .shell { width:min(100%,520px); }
+  .card {
+    position:relative; background:rgba(255,255,255,.9); border:1px solid #f5d6e2;
+    border-radius:28px; padding:clamp(24px,6vw,38px); text-align:center;
+    box-shadow:0 18px 55px rgba(157,62,101,.12); overflow:hidden;
+  }
+  .card:before { content:""; position:absolute; inset:0 0 auto; height:6px; background:linear-gradient(90deg,#f6b8cf,#d95f8b,#f6b8cf); }
+  .icon { font-size:48px; margin:4px 0 12px; }
+  h1 { font-size:clamp(27px,6.2vw,34px); font-weight:800; line-height:1.75; letter-spacing:-.8px; color:var(--deep); margin:4px 0 10px; text-wrap:balance; }
+  h2 { font-size:clamp(22px,5.2vw,28px); font-weight:750; line-height:1.9; letter-spacing:-.6px; color:var(--deep); margin:8px 0 18px; text-wrap:balance; }
+  p { line-height:2.2; font-size:17px; font-weight:450; letter-spacing:-.2px; margin:8px 0 20px; }
+  .small { color:#9a7181; font-size:13px; margin-top:22px; }
+  .progress { height:6px; background:#f8e3eb; border-radius:99px; overflow:hidden; margin:0 0 25px; }
+  .bar { height:100%; width:0; background:linear-gradient(90deg,#ed9dbb,#c94e7c); transition:width .35s ease; border-radius:99px; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+  button {
+    border:1px solid #f0c5d5; border-radius:16px; padding:15px 12px; min-height:54px;
+    background:#fff7fa; color:var(--deep); font:600 16px "Vazirmatn","IRANSansX","Shabnam","Segoe UI",Tahoma,sans-serif; letter-spacing:-.2px;
+    cursor:pointer; transition:transform .16s,background .16s,box-shadow .16s;
+  }
+  button:hover { transform:translateY(-2px); background:#ffeaf2; box-shadow:0 7px 18px #d95f8b20; }
+  button:focus-visible { outline:3px solid #d95f8b; outline-offset:3px; }
+  .primary { width:100%; margin-top:20px; color:white; border:0; background:linear-gradient(135deg,#df7da0,#c64d7d); box-shadow:0 8px 18px #c64d7d30; }
+  .primary:hover { background:linear-gradient(135deg,#d86d95,#b94372); }
+  .choice-note { font-size:13px; color:#a17a89; margin-top:15px; }
+  .timer { font-size:clamp(48px,12vw,66px); font-weight:700; color:var(--deep); direction:ltr; font-variant-numeric:tabular-nums; margin:14px 0; letter-spacing:2px; }
+  .timer-ring { width:190px;height:190px;border:7px solid #f8dce7;border-top-color:#d95f8b;border-radius:50%;display:grid;place-items:center;margin:22px auto;animation:turn 3s linear infinite; }
+  .timer-ring .timer { margin:0; font-size:43px; }
+  @keyframes turn { to{transform:rotate(360deg)} }
+  .timer-ring .timer { animation:counterturn 3s linear infinite; }
+  @keyframes counterturn { to{transform:rotate(-360deg)} }
+  .hidden { display:none !important; }
+  .final-flowers { font-size:30px; letter-spacing:8px; margin:18px 0; }
+  .final-text { color:#7e4059; font-size:17px; line-height:2.2; }
+  .heart { color:#d95f8b; }
+  @media(max-width:390px){ .choices{grid-template-columns:1fr}.card{padding:24px 19px} }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="petal p1">🌸</div><div class="petal p2">💗</div><div class="petal p3">🌷</div><div class="petal p4">🌸</div>
+<main class="shell">
+  <section class="card" id="welcome">
+    <div class="icon">💐</div>
+    <h1>سلام مامان عزیزم ❤️</h1>
+    <p>یه چندتا سؤال کوچولو ازت دارم. آماده‌ای؟<br>این سورپرایز رو با عشق برات آماده کردم.</p>
+    <p class="small">از طرف پسرت، عطا</p>
+    <button class="primary" id="start">شروع کنیم؟ 🌷</button>
+  </section>
+
+  <section class="card hidden" id="quiz" aria-live="polite">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="icon" id="questionIcon">💗</div>
+    <div class="small" id="step">سؤال ۱ از ۵</div>
+    <h2 id="question"></h2>
+    <div class="choices" id="choices"></div>
+    
+  </section>
+
+  <section class="card hidden" id="countdown" aria-live="polite">
+    <div class="icon">🌷</div>
+    <h2>خب مامان، حالا نظرت چیه سه دقیقه دیگه به هتل سر بزنی؟ ❤️</h2>
+    <p>یه چیز کوچولو اونجاست که منتظرته!</p>
+    <div class="timer-ring"><div class="timer" id="timer">03:00</div></div>
+    <p class="small">تا دیدار سورپرایزت، فقط چند لحظه مونده...</p>
+  </section>
+
+  <section class="card hidden" id="final" aria-live="polite">
+    <div class="final-flowers">🌷 🌹 🌷</div>
+    <h1>روز مادر مبارک مامان جان ❤️</h1>
+    <p class="final-text">امیدوارم همیشه دلت شاد و لبت خندون باشه.<br>
+      ممنونم برای تمام زحمت‌ها و محبت‌هات.<br>
+      دوستت دارم مامان <span class="heart">❤️</span>
+    </p>
+    <div class="final-flowers">💐 💗 💐</div>
+    <p class="small">از طرف پسرت، عطا</p>
+  </section>
+</main>
+<script>
+  const questions = [
+    { icon:"💗", text:"مامان، عطا رو دوست داری؟ 😁", options:["معلومه که آره ❤️","نه بابا! 😄"] },
+    { icon:"🥰", text:"چقدر دوستش داری؟", options:["خیلی زیاد","زیاد","به اندازه دنیا","فعلاً نمی‌گم!"] },
+    { icon:"🎁", text:"فکر می‌کنی عطا برای روز مادر برات هدیه گرفته؟", options:["آره","نه"] },
+    { icon:"🎀", text:"به نظرت هدیه‌ات چیه؟", options:["ساعت ⌚","لباس 👗","یک شاخه گل 🌹","عطر و ادکلن 🌸"] },
+    { icon:"🌷", text:"خب مامان، حالا نظرت چیه سه دقیقه دیگه به هتل سر بزنی؟ ❤️", options:["باشه، منتظرم!","ببینم چه خبره!"] }
+  ];
+  const welcome = document.getElementById("welcome");
+  const quiz = document.getElementById("quiz");
+  const countdown = document.getElementById("countdown");
+  const finalScreen = document.getElementById("final");
+  let current = 0, interval = null, remaining = 180;
+
+  function show(screen) {
+    [welcome, quiz, countdown, finalScreen].forEach(el => el.classList.add("hidden"));
+    screen.classList.remove("hidden");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function renderQuestion() {
+    const q = questions[current];
+    document.getElementById("questionIcon").textContent = q.icon;
+    document.getElementById("step").textContent = `سؤال ${current+1} از ${questions.length}`;
+    document.getElementById("question").textContent = q.text;
+    document.getElementById("bar").style.width = `${(current/questions.length)*100}%`;
+    const choices = document.getElementById("choices");
+    choices.replaceChildren();
+    q.options.forEach(answer => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = answer;
+      button.addEventListener("click", () => {
+        current++;
+        if (current < questions.length) renderQuestion();
+        else startCountdown();
+      });
+      choices.appendChild(button);
+    });
+  }
+  function startCountdown() {
+    show(countdown);
+    remaining = 180;
+    updateTimer();
+    clearInterval(interval);
+    interval = setInterval(() => {
+      remaining--;
+      updateTimer();
+      if (remaining <= 0) {
+        clearInterval(interval);
+        show(finalScreen);
+      }
+    }, 1000);
+  }
+  function updateTimer() {
+    const m = String(Math.floor(remaining/60)).padStart(2,"0");
+    const s = String(remaining%60).padStart(2,"0");
+    document.getElementById("timer").textContent = `${m}:${s}`;
+  }
+  document.getElementById("start").addEventListener("click", () => {
+    current = 0;
+    show(quiz);
+    renderQuestion();
+  });
+</script>
+</body>
+</html>
